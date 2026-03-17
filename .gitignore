@@ -1,0 +1,19 @@
+#Files and folders
+food_ai_env
+__pycache__
+.venv
+.vscode
+#Python
+*.pyc
+
+#Zip data
+*.zip
+*.png
+*.jpeg
+*.jpg
+*.pptx
+*.docx
+*.xlsx
+*.pdf
+#Jupyter Notebook checkpoints
+.ipynb_checkpoints
