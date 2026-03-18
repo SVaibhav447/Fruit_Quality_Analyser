@@ -11,12 +11,9 @@ BATCH_SIZE = 32
 IMAGE_DIR = "Fruit Quality Classification/train/images"
 LABEL_DIR = "Fruit Quality Classification/train/labels"
 
-# ── Class mapping (from data.yaml) ───────────────────────────────────────────
-# 14 classes total:
-#   0–5  → Bad_* (Rotten) → binary label 1
-#   6–13 → Good_* (Fresh) → binary label 0
-ROTTEN_IDS = set(range(0, 6))   # 0,1,2,3,4,5
-FRESH_IDS  = set(range(6, 14))  # 6,7,8,9,10,11,12,13
+
+ROTTEN_IDS = set(range(0, 6))   
+FRESH_IDS  = set(range(6, 14))  
 
 def class_id_to_binary(class_id):
     if class_id in FRESH_IDS:
@@ -26,10 +23,7 @@ def class_id_to_binary(class_id):
     else:
         return None  # unknown / ignore
 
-# ── Custom data loader ────────────────────────────────────────────────────────
-# YOLO segmentation format: class_id x1 y1 x2 y2 ... (polygon vertices)
-# Only the first token (class_id) is used; polygon coords are ignored.
-# If an image has multiple objects, majority vote decides the binary label.
+
 
 def load_dataset(image_dir, label_dir):
     images, labels = [], []
@@ -40,7 +34,6 @@ def load_dataset(image_dir, label_dir):
 
         stem = os.path.splitext(label_file)[0]
 
-        # find matching image (jpg / jpeg / png)
         img_path = None
         for ext in (".jpg", ".jpeg", ".png"):
             candidate = os.path.join(image_dir, stem + ext)
@@ -52,7 +45,7 @@ def load_dataset(image_dir, label_dir):
             print(f"[WARNING] No image found for label: {label_file}")
             continue
 
-        # parse label file → binary labels via class mapping
+     
         label_path = os.path.join(label_dir, label_file)
         binary_labels = []
         with open(label_path, "r") as f:
@@ -65,7 +58,7 @@ def load_dataset(image_dir, label_dir):
                         binary_labels.append(bl)
 
         if not binary_labels:
-            # re-read to show what class IDs were found
+     
             raw_ids = []
             with open(label_path, "r") as f:
                 for line in f:
@@ -75,10 +68,9 @@ def load_dataset(image_dir, label_dir):
             print(f"[WARNING] Skipping {label_file} — unrecognised class IDs: {raw_ids}")
             continue
 
-        # majority vote across all objects in the image
         label = 0 if binary_labels.count(0) >= binary_labels.count(1) else 1
 
-        # load & preprocess image
+        
         img = cv2.imread(img_path)
         if img is None:
             print(f"[WARNING] Could not read image: {img_path}")
@@ -100,7 +92,7 @@ X_train, X_val, y_train, y_val = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-# ── Data augmentation (tf.data pipeline) ─────────────────────────────────────
+
 
 def augment(image, label):
     image = tf.image.random_flip_left_right(image)
@@ -148,7 +140,7 @@ model.summary()
 
 history = model.fit(
     train_ds,
-    epochs=10,
+    epochs=20,
     validation_data=val_ds
 )
 

@@ -1,0 +1,22 @@
+
+
+path: C:/Users/FRIDAY/Desktop/College/Project/Fruit Quality/Fruit Quality Classification
+train: train/images
+val:   valid/images
+
+nc: 14
+names:
+  0:  "Bad_Apple 0-1 day"
+  1:  "Bad_Banana-0 day"
+  2:  "Bad_Guava 0 day"
+  3:  "Bad_Lime-0-1-day"
+  4:  "Bad_Orange-0-1 day"
+  5:  "Bad_Pomegranate-0-1-day"
+  6:  "Good_Apple 10-21 days"
+  7:  "Good_Banana-2-3 days"
+  8:  "Good_Guava 5-7 days"
+  9:  "Good_Lime-10-21 days"
+  10: "Good_Lime-10-21-days"
+  11: "Good_Orange-15-21 days"
+  12: "Good_Pomegranate 50-60-days"
+  13: "Good_Pomegranate-50-60-days"
