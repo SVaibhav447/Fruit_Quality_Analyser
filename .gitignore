@@ -19,3 +19,5 @@ Fruit Quality Classification
 *.pdf
 #Jupyter Notebook checkpoints
 .ipynb_checkpoints
+*.pt
+runs
